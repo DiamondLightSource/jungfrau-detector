@@ -31,7 +31,10 @@ namespace FrameProcessor
      */
     JungfrauProcessPlugin::~JungfrauProcessPlugin()
     {
-        rx_thread_.join();
+        if (rx_thread_.joinable())
+        {
+            rx_thread_.join();
+        }
         LOG4CXX_TRACE(Logger::getLogger("FP.JungfrauProcessPlugin"), "JungfrauProcessPlugin destructor.");
     }
 
