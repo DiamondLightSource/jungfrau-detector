@@ -56,14 +56,14 @@ namespace FrameProcessor
     /** Handle data stream socket */
     void handle_rx_socket();
 
-    /** Frames dropped when failing to allocating memory */
-    uint64_t dropped_frames_;
     /** Data stream endpoint to connect to */
     std::string endpoint_;
-    /** ZeroMQ socket for data stream */
-    zmq::socket_t zmq_socket_;
     /** ZeroMQ context */
     zmq::context_t zmq_context_;
+    /** ZeroMQ socket for data stream */
+    zmq::socket_t zmq_socket_;
+    /** Frames dropped when failing to allocating memory */
+    uint64_t dropped_frames_;
     /** Thread for handling data stream socket */
     std::thread rx_thread_;
 
